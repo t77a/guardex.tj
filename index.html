@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUARDEX — Надёжные двери | Душанбе</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.0/index.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#080605;
+  --bg2:#120e0a;
+  --bg3:#1a1410;
+  --bg4:#241c15;
+  --accent:#8b5a2b;
+  --accent-light:#c9956b;
+  --accent-dark:#4a2c17;
+  --accent-soft:#a67c52;
+  --text:#f5f0eb;
+  --text-dim:#a89888;
+  --border:rgba(139,90,43,.25);
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Roboto',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== PRELOADER ===== */
+#preloader{
+  position:fixed;inset:0;
+  background:#000;
+  z-index:9999;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  transition:opacity .8s ease;
+}
+#preloader.hidden{opacity:0;pointer-events:none;}
+.pl-logo{
+  font-family:'Orbitron',sans-serif;
+  font-size:48px;font-weight:900;
+  color:var(--accent-light);
+  letter-spacing:8px;
+  text-shadow:0 0 30px rgba(201,149,107,.4);
+  animation:plPulse 1.5s ease-in-out infinite;
+}
+.pl-line{
+  width:200px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent-light),transparent);
+  margin:20px 0;
+  animation:plExpand 2s ease-in-out infinite;
+}
+.pl-sub{
+  color:var(--text-dim);
+  font-size:14px;letter-spacing:4px;
+  text-transform:uppercase;
+}
+@keyframes plPulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+@keyframes plExpand{0%,100%{transform:scaleX(.3);}50%{transform:scaleX(1);}}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  background:rgba(8,6,5,.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:18px 50px;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:1000;
+}
+.logo{
+  font-family:'Orbitron',sans-serif;
+  font-size:28px;font-weight:900;
+  color:var(--accent-light);
+  letter-spacing:4px;
+  text-shadow:0 0 15px rgba(201,149,107,.3);
+}
+.nav-links{display:flex;gap:35px;list-style:none;}
+.nav-links a{
+  color:var(--text);text-decoration:none;
+  font-size:14px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  position:relative;transition:color .3s;
+}
+.nav-links a:hover{color:var(--accent-light);}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-6px;left:0;
+  width:0;height:1px;background:var(--accent-light);
+  transition:width .3s;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-controls{display:flex;gap:20px;align-items:center;}
+.lang-switch{
+  display:flex;background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+}
+.lang-btn{
+  padding:8px 16px;background:transparent;
+  border:none;color:var(--text-dim);
+  cursor:pointer;font-size:13px;font-weight:700;
+  letter-spacing:1px;transition:all .3s;
+}
+.lang-btn.active{background:var(--accent);color:#fff;}
+.cart-icon{
+  position:relative;cursor:pointer;
+  font-size:22px;color:var(--accent-light);
+  transition:transform .3s;
+}
+.cart-icon:hover{transform:scale(1.15);}
+.cart-count{
+  position:absolute;top:-10px;right:-12px;
+  background:var(--accent);color:#fff;
+  border-radius:50%;width:20px;height:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(139,90,43,.12) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 50%,rgba(74,44,23,.08) 0%,transparent 50%),
+    var(--bg);
+  overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(139,90,43,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(139,90,43,.06) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+  pointer-events:none;
+}
+@keyframes gridMove{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(60px,60px);}
+}
+.hero-glow{
+  position:absolute;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(139,90,43,.18) 0%,transparent 70%);
+  border-radius:50%;
+  animation:float 6s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes float{0%,100%{transform:translate(0,0);}50%{transform:translate(30px,-30px);}}
+.hero-content{
+  text-align:center;z-index:2;padding:20px;
+  max-width:900px;
+  position:relative;
+}
+.hero-tag{
+  display:inline-block;
+  padding:8px 20px;
+  border:1px solid var(--accent);
+  color:var(--accent-light);
+  font-size:12px;letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:30px;
+  animation:fadeInUp 1s ease .3s both;
+}
+.hero h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(36px,6vw,72px);
+  font-weight:900;
+  line-height:1.1;
+  margin-bottom:25px;
+  animation:fadeInUp 1s ease .5s both;
+}
+.hero h1 .accent{
+  color:var(--accent-light);
+  text-shadow:0 0 30px rgba(201,149,107,.4);
+}
+.hero p{
+  font-size:clamp(16px,2vw,20px);
+  color:var(--text-dim);
+  margin-bottom:40px;
+  letter-spacing:1px;
+  animation:fadeInUp 1s ease .7s both;
+}
+.hero-btns{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp 1s ease .9s both;
+  position:relative;
+  z-index:10;
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.btn{
+  padding:16px 40px;
+  font-size:14px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  border:none;border-radius:2px;
+  cursor:pointer;transition:all .3s;
+  text-decoration:none;display:inline-block;
+  position:relative;
+  z-index:10;
+  pointer-events:auto;
+}
+.btn-accent{
+  background:var(--accent);color:#fff;
+}
+.btn-accent:hover{
+  background:var(--accent-light);
+  box-shadow:0 10px 30px rgba(139,90,43,.5);
+  transform:translateY(-3px);
+}
+.btn-outline{
+  background:transparent;color:var(--accent-light);
+  border:1px solid var(--accent);
+}
+.btn-outline:hover{
+  background:var(--accent);color:#fff;
+}
+
+/* ===== SECTION ===== */
+section{padding:100px 50px;}
+.section-tag{
+  display:inline-block;
+  color:var(--accent-light);
+  font-size:12px;letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--accent);
+}
+.section-title{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(28px,4vw,48px);
+  font-weight:900;
+  margin-bottom:60px;
+  color:var(--text);
+}
+.section-title .accent{color:var(--accent-light);}
+
+/* ===== CATALOG ===== */
+.catalog{background:var(--bg2);}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:30px;
+  max-width:1400px;margin:0 auto;
+}
+.product-card{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+  transition:all .4s;
+  position:relative;
+}
+.product-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,transparent,var(--accent-light),transparent);
+  transform:scaleX(0);transition:transform .4s;
+}
+.product-card:hover::before{transform:scaleX(1);}
+.product-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--accent);
+  box-shadow:0 20px 40px rgba(74,44,23,.4);
+}
+.product-img{
+  width:100%;height:420px;
+  object-fit:cover;
+  background:linear-gradient(135deg,#1a1410,#080605);
+  display:block;
+}
+.product-badge{
+  position:absolute;top:15px;left:15px;
+  background:var(--accent);color:#fff;
+  padding:6px 12px;
+  font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.product-info{padding:25px;}
+.product-name{
+  font-family:'Orbitron',sans-serif;
+  font-size:18px;font-weight:700;
+  margin-bottom:8px;color:var(--text);
+}
+.product-desc{
+  font-size:13px;color:var(--text-dim);
+  margin-bottom:15px;line-height:1.5;
+}
+.product-price{
+  font-family:'Orbitron',sans-serif;
+  font-size:26px;font-weight:900;
+  color:var(--accent-light);
+  margin-bottom:15px;
+}
+.product-price .currency{font-size:14px;color:var(--text-dim);}
+.product-features{
+  list-style:none;margin-bottom:20px;
+  border-top:1px solid var(--border);
+  padding-top:15px;
+}
+.product-features li{
+  padding:6px 0;
+  font-size:13px;color:var(--text-dim);
+  display:flex;align-items:center;gap:10px;
+}
+.product-features li::before{
+  content:'◆';color:var(--accent-light);font-size:8px;
+}
+.add-cart{
+  width:100%;padding:14px;
+  background:transparent;
+  color:var(--accent-light);
+  border:1px solid var(--accent);
+  font-size:13px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+}
+.add-cart:hover{
+  background:var(--accent);color:#fff;
+}
+
+/* ===== FEATURES ===== */
+.features{background:var(--bg);}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  max-width:1200px;margin:0 auto;
+}
+.feature-card{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:4px;
+  transition:all .3s;
+  display:flex;gap:20px;align-items:flex-start;
+}
+.feature-card:hover{
+  border-color:var(--accent);
+  transform:translateY(-5px);
+}
+.feature-icon{
+  flex-shrink:0;
+  width:60px;height:60px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:var(--bg4);
+}
+.feature-icon svg{
+  width:32px;height:32px;
+  fill:none;
+  stroke:var(--accent-light);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.feature-title{
+  font-family:'Orbitron',sans-serif;
+  font-size:15px;font-weight:700;
+  margin-bottom:8px;color:var(--accent-light);
+  letter-spacing:1px;
+}
+.feature-text{
+  font-size:13px;color:var(--text-dim);
+  line-height:1.6;
+}
+
+/* ===== REVIEWS ===== */
+.reviews{background:var(--bg2);}
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+  max-width:1200px;margin:0 auto;
+}
+.review-card{
+  background:var(--bg3);
+  border-left:3px solid var(--accent);
+  padding:30px;
+  border-radius:4px;
+  transition:all .3s;
+}
+.review-card:hover{transform:translateY(-5px);}
+.review-stars{color:var(--accent-light);margin-bottom:15px;letter-spacing:3px;}
+.review-text{
+  font-size:15px;line-height:1.7;
+  color:var(--text);margin-bottom:20px;
+  font-style:italic;
+}
+.review-author{
+  color:var(--accent-light);font-weight:700;
+  font-size:14px;letter-spacing:1px;
+}
+
+/* ===== CONTACT ===== */
+.contact{background:var(--bg);}
+.contact-wrap{
+  max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:50px;
+}
+.contact-info{display:flex;flex-direction:column;gap:25px;}
+.contact-item{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:4px;
+  transition:all .3s;
+}
+.contact-item:hover{border-color:var(--accent);}
+.contact-label{
+  color:var(--accent-light);font-size:12px;
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.contact-value{font-size:16px;color:var(--text);}
+.contact-form{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  padding:40px;border-radius:4px;
+}
+.form-group{margin-bottom:20px;}
+.form-group label{
+  display:block;color:var(--accent-light);
+  font-size:12px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:8px;
+}
+.form-group input,.form-group textarea{
+  width:100%;padding:14px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:2px;
+  color:var(--text);font-size:15px;
+  font-family:inherit;
+  transition:border-color .3s;
+}
+.form-group input:focus,.form-group textarea:focus{
+  outline:none;border-color:var(--accent);
+}
+.form-group textarea{resize:vertical;min-height:100px;}
+.social-links{
+  display:flex;gap:15px;margin-top:20px;
+}
+.social-btn{
+  flex:1;padding:14px;
+  text-align:center;
+  border-radius:2px;
+  text-decoration:none;
+  color:#fff;font-weight:700;
+  font-size:13px;letter-spacing:1px;
+  transition:all .3s;
+  cursor:pointer;
+  pointer-events:auto;
+}
+.social-btn.wa{background:#25D366;}
+.social-btn.tg{background:#0088cc;}
+.social-btn:hover{transform:translateY(-3px);filter:brightness(1.2);}
+
+/* ===== MODAL ===== */
+.modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.9);
+  z-index:2000;
+  justify-content:center;align-items:center;
+  padding:20px;
+}
+.modal.active{display:flex;}
+.modal-content{
+  background:var(--bg3);
+  border:1px solid var(--accent);
+  padding:40px;
+  border-radius:4px;
+  max-width:600px;width:100%;
+  max-height:85vh;overflow-y:auto;
+  position:relative;
+}
+.modal-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:30px;
+  padding-bottom:15px;
+  border-bottom:1px solid var(--border);
+}
+.modal-header h2{
+  font-family:'Orbitron',sans-serif;
+  color:var(--accent-light);font-size:22px;
+  letter-spacing:2px;
+}
+.close-modal{
+  font-size:28px;cursor:pointer;
+  color:var(--text);background:none;border:none;
+  transition:color .3s;
+}
+.close-modal:hover{color:var(--accent-light);}
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px;
+  background:var(--bg);
+  margin-bottom:10px;
+  border-radius:2px;
+  border-left:2px solid var(--accent);
+}
+.cart-item-name{font-weight:700;margin-bottom:4px;}
+.cart-item-price{color:var(--accent-light);font-family:'Orbitron',sans-serif;}
+.remove-item{
+  background:#4a1a1a;color:#fff;
+  border:none;padding:8px 15px;
+  border-radius:2px;cursor:pointer;
+  font-size:12px;letter-spacing:1px;
+  transition:background .3s;
+}
+.remove-item:hover{background:#6a2020;}
+.cart-total{
+  margin-top:20px;padding-top:20px;
+  border-top:1px solid var(--accent);
+  text-align:right;
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;color:var(--accent-light);
+}
+.empty-cart{
+  text-align:center;padding:40px 20px;
+  color:var(--text-dim);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#000;
+  padding:40px 50px;
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+.footer-logo{
+  font-family:'Orbitron',sans-serif;
+  color:var(--accent-light);font-size:24px;
+  letter-spacing:4px;margin-bottom:10px;
+}
+.footer-text{color:var(--text-dim);font-size:13px;}
+
+/* ===== NOTIFICATION ===== */
+.notification{
+  position:fixed;top:100px;right:20px;
+  background:var(--accent);color:#fff;
+  padding:16px 24px;border-radius:2px;
+  font-weight:700;font-size:14px;
+  z-index:3000;
+  animation:slideIn .3s ease;
+  box-shadow:0 10px 30px rgba(74,44,23,.5);
+}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+/* ===== SCROLL ANIM ===== */
+.fade-in{opacity:0;transform:translateY(30px);transition:all .8s;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  nav{padding:15px 20px;flex-wrap:wrap;gap:10px;}
+  .nav-links{display:none;}
+  section{padding:60px 20px;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .hero h1{font-size:32px;}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pl-logo">GUARDEX</div>
+  <div class="pl-line"></div>
+  <div class="pl-sub">Надёжные двери • Душанбе</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">GUARDEX</div>
+  <ul class="nav-links">
+    <li><a href="#home" data-lang="nav_home">Главная</a></li>
+    <li><a href="#catalog" data-lang="nav_catalog">Каталог</a></li>
+    <li><a href="#features" data-lang="nav_features">Преимущества</a></li>
+    <li><a href="#reviews" data-lang="nav_reviews">Отзывы</a></li>
+    <li><a href="#contact" data-lang="nav_contact">Контакты</a></li>
+  </ul>
+  <div class="nav-controls">
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang-btn="ru">RU</button>
+      <button class="lang-btn" data-lang-btn="tj">TJ</button>
+    </div>
+    <div class="cart-icon" onclick="openCart()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag" data-lang="hero_tag">Графит и спил коньячный</div>
+    <h1>
+      <span data-lang="hero_t1">НАДЁЖНЫЕ ДВЕРИ —</span><br>
+      <span class="accent" data-lang="hero_t2">СТИЛЬНАЯ ЗАЩИТА</span><br>
+      <span data-lang="hero_t3">ВАШЕГО ДОМА!</span>
+    </h1>
+    <p data-lang="hero_sub">Сочетание современного дизайна и максимальной надёжности</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn btn-accent" data-lang="hero_btn1" onclick="scrollToCatalog(event)">Смотреть каталог</a>
+      <button class="btn btn-outline" onclick="openOrderForm()" data-lang="hero_btn2">Заказать сейчас</button>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <span class="section-tag" data-lang="cat_tag">Каталог</span>
+  <h2 class="section-title"><span class="accent" data-lang="cat_title1">Наши</span> <span data-lang="cat_title2">двери</span></h2>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <span class="section-tag" data-lang="feat_tag">Преимущества</span>
+  <h2 class="section-title"><span class="accent" data-lang="feat_title1">Почему</span> <span data-lang="feat_title2">GUARDEX?</span></h2>
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 12 11 14 15 10"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="feature-title" data-lang="f1_t">НАДЁЖНАЯ ЗАЩИТА</div>
+        <div class="feature-text" data-lang="f1_d">Замки Kale 252 / Class 257 — максимальный уровень безопасности</div>
+      </div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="feature-title" data-lang="f2_t">ПРОЧНАЯ КОНСТРУКЦИЯ</div>
+        <div class="feature-text" data-lang="f2_d">Толщина металла 1,2 мм — долговечность на годы</div>
+      </div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="feature-title" data-lang="f3_t">ТЕПЛО И КОМФОРТ</div>
+        <div class="feature-text" data-lang="f3_d">Утепление минеральной ватой — уют в любую погоду</div>
+      </div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </div>
+      <div>
+        <div class="feature-title" data-lang="f4_t">ТИШИНА В ДОМЕ</div>
+        <div class="feature-text" data-lang="f4_d">Качественные уплотнения и 3 завесы — полная звукоизоляция</div>
+      </div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 3h12l4 6-10 13L2 9z"></path>
+          <path d="M11 3l1 6h6"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="feature-title" data-lang="f5_t">СТИЛЬНЫЙ ДИЗАЙН</div>
+        <div class="feature-text" data-lang="f5_d">Графит и спил коньячный — премиальный вид</div>
+      </div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="feature-title" data-lang="f6_t">КАЧЕСТВО, КОТОРОМУ ДОВЕРЯЮТ</div>
+        <div class="feature-text" data-lang="f6_d">Проверенные материалы и фурнитура Quadro Black</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <span class="section-tag" data-lang="rev_tag">Отзывы</span>
+  <h2 class="section-title"><span class="accent" data-lang="rev_title1">Что говорят</span> <span data-lang="rev_title2">клиенты</span></h2>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-lang="r1_t">«Отличные двери! Качество на высоте, установка прошла быстро. Рекомендую!»</p>
+      <p class="review-author">— Александр М.</p>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-lang="r2_t">«Заказывали двери с доставкой. Всё приехало вовремя, качество супер! Спасибо GUARDEX.»</p>
+      <p class="review-author">— Мария К.</p>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text" data-lang="r3_t">«Профессиональный подход, хорошие цены. Двери стоят уже год — никаких проблем.»</p>
+      <p class="review-author">— Дмитрий В.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <span class="section-tag" data-lang="con_tag">Контакты</span>
+  <h2 class="section-title"><span class="accent" data-lang="con_title1">Свяжитесь</span> <span data-lang="con_title2">с нами</span></h2>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-label" data-lang="con_phone_l">Телефон</div>
+        <div class="contact-value">+992 (00) 000-00-00</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label" data-lang="con_email_l">Email</div>
+        <div class="contact-value">info@guardex.tj</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label" data-lang="con_addr_l">Адрес</div>
+        <div class="contact-value" data-lang="con_addr_v">г. Душанбе, Таджикистан</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label" data-lang="con_hours_l">График работы</div>
+        <div class="contact-value" data-lang="con_hours_v">Пн-Сб: 9:00 — 19:00</div>
+      </div>
+      <div class="social-links">
+        <a href="https://wa.me/message/2ZCBP7HCF5T5L1" target="_blank" rel="noopener noreferrer" class="social-btn wa" onclick="openWhatsApp(event)">WhatsApp</a>
+        <a href="https://t.me/tilloew7" target="_blank" rel="noopener noreferrer" class="social-btn tg" onclick="openTelegram(event)">Telegram</a>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="submitOrder(event)">
+      <div class="form-group">
+        <label data-lang="form_name">Ваше имя</label>
+        <input type="text" required>
+      </div>
+      <div class="form-group">
+        <label data-lang="form_phone">Телефон</label>
+        <input type="tel" required>
+      </div>
+      <div class="form-group">
+        <label data-lang="form_msg">Сообщение</label>
+        <textarea></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent" style="width:100%;" data-lang="form_submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 data-lang="cart_title">КОРЗИНА</h2>
+      <button class="close-modal" onclick="closeCart()">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal"></div>
+    <button class="btn btn-accent" style="width:100%;margin-top:20px;" onclick="openOrderForm()" data-lang="cart_checkout">Оформить заказ</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal" id="orderModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 data-lang="order_title">ОФОРМИТЬ ЗАКАЗ</h2>
+      <button class="close-modal" onclick="closeOrderForm()">×</button>
+    </div>
+    <form onsubmit="submitOrder(event)">
+      <div class="form-group">
+        <label data-lang="form_name">Ваше имя</label>
+        <input type="text" required>
+      </div>
+      <div class="form-group">
+        <label data-lang="form_phone">Телефон</label>
+        <input type="tel" required>
+      </div>
+      <div class="form-group">
+        <label data-lang="form_msg">Сообщение</label>
+        <textarea rows="4"></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent" style="width:100%;" data-lang="form_submit">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GUARDEX</div>
+  <div class="footer-text">© 2026 GUARDEX. Все права защищены. | Душанбе, Таджикистан</div>
+</footer>
+
+<script>
+// ===== PRODUCTS =====
+const products = [
+  {id:1,name:"GUARDEX Graphite Pro",desc:"Графит + спил коньячный, Kale 252",price:8500,
+   features:["Толщина металла 1.2 мм","Замок Kale 252","Минеральная вата","3 завесы","Фурнитура Quadro Black"],badge:"ХИТ",
+   img:"https://image.qwenlm.ai/public_source/93377d07-5d3c-4c4e-bc15-e46ff1f511e6/18d0a3cef-7e56-430f-9f0e-6cae35fec7b7.png"},
+  {id:2,name:"GUARDEX Classic Wood",desc:"Классический дизайн с натуральным деревом",price:7200,
+   features:["Натуральное дерево","Class 257","Утепление","Стильный дизайн","80 мм толщина"],badge:"",
+   img:"https://image.qwenlm.ai/public_source/93377d07-5d3c-4c4e-bc15-e46ff1f511e6/1daed4c53-76c0-4742-8cdf-436c618b99d2.png"},
+  {id:3,name:"GUARDEX Modern Glass",desc:"Современный дизайн со стеклянными панелями",price:9800,
+   features:["Стеклянные панели","Современный дизайн","Высокая надёжность","Премиум качество","85 мм коробка"],badge:"NEW",
+   img:"https://image.qwenlm.ai/public_source/93377d07-5d3c-4c4e-bc15-e46ff1f511e6/13e865f5c-bf7a-4986-b0f1-e2479d0f76ae.png"},
+  {id:4,name:"GUARDEX Steel Max",desc:"Усиленная конструкция, двойной замок",price:11500,
+   features:["Усиленная конструкция","Двойной замок","80 мм толщина","Максимальная защита","Kale 252 + Class 257"],badge:"PREMIUM",
+   img:"https://image.qwenlm.ai/public_source/93377d07-5d3c-4c4e-bc15-e46ff1f511e6/1fdb5537e-ae41-4c73-9c46-bd8a70cfeb1d.png"},
+  {id:5,name:"GUARDEX Elegant Black",desc:"Элегантный чёрный с бронзовыми акцентами",price:9200,
+   features:["Чёрный матовый","Бронзовые акценты","Звукоизоляция","Термоизоляция","Фурнитура Quadro"],badge:"",
+   img:"https://image.qwenlm.ai/public_source/93377d07-5d3c-4c4e-bc15-e46ff1f511e6/1ae79de8f-c38a-4476-a11e-13377093cecc.png"},
+  {id:6,name:"GUARDEX Security Plus",desc:"Максимальный уровень безопасности",price:12800,
+   features:["Тройной замок","1.5 мм металл","Бронированная коробка","Антивандальное покрытие","Гарантия 10 лет"],badge:"TOP",
+   img:"https://image.qwenlm.ai/public_source/93377d07-5d3c-4c4e-bc15-e46ff1f511e6/1b3ab2a0b-fe23-4ea8-aea7-37ee08320a78.png"}
+];
+
+let cart = [];
+let currentLang = 'ru';
+
+// ===== TRANSLATIONS =====
+const T = {
+  ru:{
+    nav_home:"Главная",nav_catalog:"Каталог",nav_features:"Преимущества",nav_reviews:"Отзывы",nav_contact:"Контакты",
+    hero_tag:"Графит и спил коньячный",
+    hero_t1:"НАДЁЖНЫЕ ДВЕРИ —",hero_t2:"СТИЛЬНАЯ ЗАЩИТА",hero_t3:"ВАШЕГО ДОМА!",
+    hero_sub:"Сочетание современного дизайна и максимальной надёжности",
+    hero_btn1:"Смотреть каталог",hero_btn2:"Заказать сейчас",
+    cat_tag:"Каталог",cat_title1:"Наши",cat_title2:"двери",
+    feat_tag:"Преимущества",feat_title1:"Почему",feat_title2:"GUARDEX?",
+    f1_t:"НАДЁЖНАЯ ЗАЩИТА",f1_d:"Замки Kale 252 / Class 257 — максимальный уровень безопасности",
+    f2_t:"ПРОЧНАЯ КОНСТРУКЦИЯ",f2_d:"Толщина металла 1,2 мм — долговечность на годы",
+    f3_t:"ТЕПЛО И КОМФОРТ",f3_d:"Утепление минеральной ватой — уют в любую погоду",
+    f4_t:"ТИШИНА В ДОМЕ",f4_d:"Качественные уплотнения и 3 завесы — полная звукоизоляция",
+    f5_t:"СТИЛЬНЫЙ ДИЗАЙН",f5_d:"Графит и спил коньячный — премиальный вид",
+    f6_t:"КАЧЕСТВО, КОТОРОМУ ДОВЕРЯЮТ",f6_d:"Проверенные материалы и фурнитура Quadro Black",
+    rev_tag:"Отзывы",rev_title1:"Что говорят",rev_title2:"клиенты",
+    r1_t:"«Отличные двери! Качество на высоте, установка прошла быстро. Рекомендую!»",
+    r2_t:"«Заказывали двери с доставкой. Всё приехало вовремя, качество супер! Спасибо GUARDEX.»",
+    r3_t:"«Профессиональный подход, хорошие цены. Двери стоят уже год — никаких проблем.»",
+    con_tag:"Контакты",con_title1:"Свяжитесь",con_title2:"с нами",
+    con_phone_l:"Телефон",con_email_l:"Email",con_addr_l:"Адрес",con_addr_v:"г. Душанбе, Таджикистан",
+    con_hours_l:"График работы",con_hours_v:"Пн-Сб: 9:00 — 19:00",
+    form_name:"Ваше имя",form_phone:"Телефон",form_msg:"Сообщение",form_submit:"Отправить заявку",
+    cart_title:"КОРЗИНА",cart_checkout:"Оформить заказ",cart_empty:"Корзина пуста",
+    order_title:"ОФОРМИТЬ ЗАКАЗ",add_cart:"В корзину",total:"Итого",
+    notify_added:"Товар добавлен в корзину!",notify_sent:"Заявка отправлена! Мы свяжемся с вами.",
+    currency:"сом."
+  },
+  tj:{
+    nav_home:"Асосӣ",nav_catalog:"Каталог",nav_features:"Бартариҳо",nav_reviews:"Шарҳҳо",nav_contact:"Тамос",
+    hero_tag:"Графит ва спи конякӣ",
+    hero_t1:"ДАРҲОИ БОЭЪТИМОД —",hero_t2:"ҲИФЗИ ЗЕБО",hero_t3:"ХОНАИ ШУМО!",
+    hero_sub:"Омезиши тарроҳии муосир ва боэътимодии максималӣ",
+    hero_btn1:"Дидани каталог",hero_btn2:"Ҳозир фармоиш диҳед",
+    cat_tag:"Каталог",cat_title1:"Дарҳои",cat_title2:"мо",
+    feat_tag:"Бартариҳо",feat_title1:"Чаро",feat_title2:"GUARDEX?",
+    f1_t:"ҲИФЗИ БОЭЪТИМОД",f1_d:"Қулфҳои Kale 252 / Class 257 — сатҳи максималии амният",
+    f2_t:"СОХТИ МУСТАҲКАМ",f2_d:"афсии металл 1,2 мм — дарозумрӣ барои солҳо",
+    f3_t:"ГАРМӢ ВА РОАТ",f3_d:"Гармкунии пахтаи минералӣ — оромӣ дар ҳама ҳаво",
+    f4_t:"СУКУТ ДАР ХОНА",f4_d:"Мӯҳрҳои сифатнок ва 3 лӯла — изолятсияи пурраи садо",
+    f5_t:"ТАРРОИИ ЗЕБО",f5_d:"Графит ва спи конякӣ — намуди премиум",
+    f6_t:"СИФАТЕ, КИ БОВАР ДОРЕД",f6_d:"Маводҳои санҷидашуда ва фурнитураи Quadro Black",
+    rev_tag:"Шарҳҳо",rev_title1:"Чӣ мегӯянд",rev_title2:"муштариён",
+    r1_t:"«Дарҳои аъло! Сифат баланд, насб зуд гузашт. Тавсия медиҳам!»",
+    r2_t:"«Дарҳоро бо интиқол фармоиш додем. Ҳама вақт расид, сифат олӣ! Ташаккур GUARDEX.»",
+    r3_t:"«Муносибати касбӣ, нархҳои хуб. Дар як сол истодааст — ягон мушкилӣ нест.»",
+    con_tag:"Тамос",con_title1:"Тамос",con_title2:"гиред",
+    con_phone_l:"Телефон",con_email_l:"Почтаи электронӣ",con_addr_l:"Суроға",con_addr_v:"ш. Душанбе, Тоҷикистон",
+    con_hours_l:"Вақти корӣ",con_hours_v:"Душ-Шан: 9:00 — 19:00",
+    form_name:"Номи шумо",form_phone:"Телефон",form_msg:"Паём",form_submit:"Фиристодани дархост",
+    cart_title:"САБАД",cart_checkout:"Фармоиш додан",cart_empty:"Сабад холӣ аст",
+    order_title:"ФАРМОИШ ДОДАН",add_cart:"Ба сабад",total:"Ҷамъ",
+    notify_added:"Маҳсул ба сабад илова шуд!",notify_sent:"Дархост фиристода шуд! Мо бо шумо тамос мегирем.",
+    currency:"сом."
+  }
+};
+
+// ===== SCROLL TO CATALOG =====
+function scrollToCatalog(e){
+  e.preventDefault();
+  const catalog = document.getElementById('catalog');
+  if(catalog){
+    catalog.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
+// ===== OPEN WHATSAPP =====
+function openWhatsApp(e){
+  e.preventDefault();
+  window.open('https://wa.me/message/2ZCBP7HCF5T5L1','_blank','noopener,noreferrer');
+}
+
+// ===== OPEN TELEGRAM =====
+function openTelegram(e){
+  e.preventDefault();
+  window.open('https://t.me/tilloew7','_blank','noopener,noreferrer');
+}
+
+// ===== RENDER PRODUCTS =====
+function renderProducts(){
+  const g = document.getElementById('productsGrid');
+  const t = T[currentLang];
+  g.innerHTML = products.map(p => `
+    <div class="product-card fade-in">
+      ${p.badge?`<div class="product-badge">${p.badge}</div>`:''}
+      <img src="${p.img}" alt="${p.name}" class="product-img">
+      <div class="product-info">
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-price">${p.price.toLocaleString()} <span class="currency">${t.currency}</span></div>
+        <ul class="product-features">
+          ${p.features.map(f=>`<li>${f}</li>`).join('')}
+        </ul>
+        <button class="add-cart" onclick="addToCart(${p.id})">${t.add_cart}</button>
+      </div>
+    </div>
+  `).join('');
+  observeFade();
+}
+
+// ===== CART =====
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  cart.push(p);
+  updateCart();
+  notify(T[currentLang].notify_added);
+}
+function removeFromCart(i){
+  cart.splice(i,1);
+  updateCart();
+  openCart();
+}
+function updateCart(){
+  document.getElementById('cartCount').textContent = cart.length;
+}
+function openCart(){
+  const m = document.getElementById('cartModal');
+  const ci = document.getElementById('cartItems');
+  const ct = document.getElementById('cartTotal');
+  const t = T[currentLang];
+  if(cart.length===0){
+    ci.innerHTML = `<div class="empty-cart">${t.cart_empty}</div>`;
+    ct.textContent = '';
+  } else {
+    ci.innerHTML = cart.map((it,i)=>`
+      <div class="cart-item">
+        <div>
+          <div class="cart-item-name">${it.name}</div>
+          <div class="cart-item-price">${it.price.toLocaleString()} ${t.currency}</div>
+        </div>
+        <button class="remove-item" onclick="removeFromCart(${i})">✕</button>
+      </div>
+    `).join('');
+    const total = cart.reduce((s,it)=>s+it.price,0);
+    ct.textContent = `${t.total}: ${total.toLocaleString()} ${t.currency}`;
+  }
+  m.classList.add('active');
+}
+function closeCart(){document.getElementById('cartModal').classList.remove('active');}
+
+// ===== ORDER =====
+function openOrderForm(){
+  closeCart();
+  document.getElementById('orderModal').classList.add('active');
+}
+function closeOrderForm(){document.getElementById('orderModal').classList.remove('active');}
+function submitOrder(e){
+  e.preventDefault();
+  notify(T[currentLang].notify_sent);
+  closeOrderForm();
+  cart = [];
+  updateCart();
+  e.target.reset();
+}
+
+// ===== LANG =====
+document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const lang = btn.dataset.langBtn;
+    currentLang = lang;
+    document.querySelectorAll('[data-lang-btn]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    applyLang();
+  });
+});
+function applyLang(){
+  const t = T[currentLang];
+  document.querySelectorAll('[data-lang]').forEach(el=>{
+    const k = el.dataset.lang;
+    if(t[k]) el.textContent = t[k];
+  });
+  renderProducts();
+}
+
+// ===== NOTIFICATION =====
+function notify(msg){
+  const n = document.createElement('div');
+  n.className = 'notification';
+  n.textContent = msg;
+  document.body.appendChild(n);
+  setTimeout(()=>{n.style.opacity='0';n.style.transition='opacity .3s';setTimeout(()=>n.remove(),300);},2500);
+}
+
+// ===== FADE OBSERVER =====
+function observeFade(){
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
+  },{threshold:.1});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+}
+
+// ===== INIT =====
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('preloader').classList.add('hidden');
+    setTimeout(()=>document.getElementById('preloader').style.display='none',800);
+  },1800);
+  renderProducts();
+  observeFade();
+});
+
+// Close modals on outside click
+window.onclick = e=>{
+  if(e.target.classList.contains('modal')) e.target.classList.remove('active');
+};
+</script>
+</body>
+</html>
+
